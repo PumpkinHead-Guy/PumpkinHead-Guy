@@ -52,7 +52,7 @@ const S=[0,1,2,3,4,5].map(()=>new Float32Array(N*4));
 function shape(n){for(let i=0;i<N;i++){const p=n===0?(i%3?dust():[R(.02)+Math.sin(i)*U()**3*.9,Math.cos(i)*U()**3*.9,R(.3),U()<.04?1:0]):n===1?plane():n===2?hill():n===3?strings(i):n===4?xo(i):i%6&&word.length?word[(U()*word.length)|0]:dust();S[n].set(p,i*4)}}
 const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o}, pr=gl.createProgram();
 gl.attachShader(pr,sh(35633,'attribute vec4 p;uniform vec2 m,r;uniform float a,k,d,o,g;varying vec4 col;void main(){float cy=cos(r.x),sy=sin(r.x),cx=cos(r.y),sx=sin(r.y);vec3 q=vec3(cy*p.x+sy*p.z,p.y,cy*p.z-sy*p.x);q=vec3(q.x,cx*q.y-sx*q.z,sx*q.y+cx*q.z);float z=3.+q.z;vec2 s=vec2(q.x/a,q.y)*k/z+vec2(0.,o);vec2 v=(s-m)*vec2(a,1.);float l=length(v);s+=v/max(l,.001)*max(0.,.11-l)*vec2(1./a,1.);gl_Position=vec4(s,0.,1.);gl_PointSize=d*(p.w>.5?2.4:1.9)*3./z*(1.+g*4.);vec3 bone=vec3(.93,.9,.85);col=vec4(mix(bone,vec3(1.,.35,.21),clamp(p.w,0.,1.)),clamp(.75+p.w,.14,.9)*(1.-g*.98));}'));
-gl.attachShader(pr,sh(35632,'precision mediump float;varying vec4 col;void main(){float l=length(gl_PointCoord-.5);gl_FragColor=vec4(col.rgb,col.a*smoothstep(.5,.15,l));}'));
+gl.attachShader(pr,sh(35632,'precision mediump float;varying vec4 col;void main(){float l=length(gl_PointCoord-.5);gl_FragColor=vec4(col.rgb,col.a*(1.0-smoothstep(.15,.5,l)));}'));
 gl.linkProgram(pr);gl.useProgram(pr);gl.enable(gl.BLEND);gl.blendFunc(770,1);
 gl.bindBuffer(34962,gl.createBuffer());const at=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,4,5126,false,0,0);
 const u=n=>gl.getUniformLocation(pr,n),um=u('m'),ur=u('r'),ua=u('a'),uk=u('k'),ud=u('d'),out=new Float32Array(N*4),views=[[0,0],[-.7,-.38],[.15,-.55],[0,0],[0,0],[0,0]];
@@ -88,6 +88,6 @@ function frame(t){const a=Math.min(4,Math.floor(f)),q=Math.max(0,Math.min(1,(f-a
  amp=amp.map(v=>v*.968);
  gl.clear(16384);gl.uniform2f(um,f>2.5&&f<4.5?9:mx,my);gl.uniform2f(ur,rx,ry);gl.uniform1f(ua,A);gl.uniform1f(uk,K);gl.bufferData(34962,out,35048);
  gl.uniform1f(ug,1);gl.drawArrays(0,0,N);gl.uniform1f(ug,0);gl.drawArrays(0,0,N);requestAnimationFrame(frame)}
-document.fonts.load('italic 200px "Instrument Serif"').finally(()=>{makeWord();shape(5)}));
+document.fonts.load('italic 200px "Instrument Serif"').finally(()=>{makeWord();shape(5)});
 history.scrollRestoration='manual';scrollTo(0,0);size();for(let n=0;n<6;n++)shape(n);step();requestAnimationFrame(frame);
 </script></body></html>
