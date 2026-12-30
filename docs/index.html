@@ -104,7 +104,7 @@ const gc=document.createElement('canvas');gc.width=gc.height=64;{const g=gc.getC
 const gm=new T.CanvasTexture(gc),glow=(c,sz,par)=>{const o=new T.Sprite(new T.SpriteMaterial({map:gm,color:c,transparent:true,opacity:.4,blending:T.AdditiveBlending,depthWrite:false}));o.scale.set(sz,sz,1);par.add(o);return o};
 glow('#ff7659',6,ring);const bits=[];
 function burst(at){if(calm)return;for(let i=0;i<24;i++){const o=glow('#ff7659',.7,G[0]);o.position.copy(at);bits.push({o,v:new T.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).multiplyScalar(16),t:1})}}
-let fx;if(T.UnrealBloomPass){fx=new T.EffectComposer(R);fx.addPass(new T.RenderPass(S,cam));fx.addPass(new T.UnrealBloomPass(new T.Vector2(innerWidth,innerHeight),.65,.5,.82))}
+let fx;if(T.UnrealBloomPass&&T.EffectComposer&&T.RenderPass){fx=new T.EffectComposer(R);fx.addPass(new T.RenderPass(S,cam));fx.addPass(new T.UnrealBloomPass(new T.Vector2(innerWidth,innerHeight),.65,.5,.82))}
 const field=(n,w,h,d,y,z,size)=>{const a=[];for(let i=0;i<n;i++)a.push((Math.random()-.5)*w,y+Math.random()*h,z-Math.random()*d);const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(a,3));const o=new T.Points(g,new T.PointsMaterial({size,map:gm,color:'#c9c1b6',transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog:false}));S.add(o);return o};
 const heavens=field(900,260,90,20,8,-120,1.1),dust=field(500,40,240,12,-180,2,.09);
 const embers=field(260,90,120,180,-70,-18,.13);embers.material.color.set('#ff7659');embers.material.opacity=.5;
@@ -117,7 +117,7 @@ function mark(i,p){board[i]=p;const o=new T.Group;o.position.copy(tiles[i].posit
  o.scale.setScalar(.01);glow(p==='X'?'#ff7659':'#e8dfd2',3,o);G[3].add(o);marks.push(o);tone(p==='X'?520:320,.15)}
 function over(){if(!won(board)&&board.includes(null))return false;busy=1;const tie=!won(board);$('#hint').textContent=tie?'A draw. That is the best anyone can do.':'I win. Try again.';if(tie)win(3);timer=setTimeout(()=>{newXO();$('#hint').textContent=hints[3]},2200);return true}
 function play(i){if(m!==3||busy||board[i])return;mark(i,'X');if(over())return;busy=1;timer=setTimeout(()=>{busy=0;mark(best(board,'O')[1],'O');over()},450)}
-const hints=['Fly through 5 rings.','Hold to tuck. Steer around the cones and stay fast.','Strum across the strings, or press 1 to 4.','You are X. I cannot be beaten. Hold me to a draw.'];
+const hints=['Move to steer. Pass through five rings.','Steer around the markers. Hold to tuck and build speed.','Strum across the strings, or press 1 to 4.','You are X. I cannot be beaten. Find the draw.'];
 const lines=['I study avionics. I like knowing what keeps things in the air.','Downhill skateboarding: I love what feels like living.','I play bass. Some things are better felt than explained.','I like ambitious builds, and finishing them.'];
 let m=0,done=[0,0,0,0],nx=0,ny=0,hold=false,speed=0,ride=0,rings=0,cl=0,amp=[0,0,0,0],plucked=new Set,last=0,ly=null,ac,on=false,wind,stars;
 const label=()=>done.forEach((d,i)=>{const b=$(`[data-m="${i}"]`);b.textContent=b.textContent.replace(' ✓','')+(d?' ✓':'')});
