@@ -1,0 +1,47 @@
+name: Validate profile experience
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, v3-art-directed]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate HTML and inline JavaScript
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('docs/index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)]
+            .map(match => match[1]).filter(source => source.trim());
+          if (!scripts.length) throw new Error('No inline JavaScript found');
+          scripts.forEach((source, index) => {
+            try { new Function(source); }
+            catch (error) { throw new Error(`Inline script ${index + 1}: ${error.message}`); }
+          });
+          const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
+          const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
+          if (duplicates.length) throw new Error('Duplicate IDs: ' + [...new Set(duplicates)].join(', '));
+          for (const id of ['intro', 'go', 'quiet', 'sound', 'snd', 'hint', 'say', 'dlg', 'txt']) {
+            if (!ids.includes(id)) throw new Error('Missing required interface element: #' + id);
+          }
+          console.log(`Validated ${scripts.length} inline script(s), ${ids.length} unique IDs.`);
+          NODE
+      - name: Verify local audio assets
+        run: |
+          for asset in E2.mp3 G2.mp3 Cs3.mp3 G3.mp3; do
+            test -s "docs/assets/$asset" || { echo "Missing docs/assets/$asset"; exit 1; }
+          done
+          echo "All four bass samples are present."
