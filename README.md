@@ -1,17 +1,17 @@
 <div align="center">
-<a href="https://pumpkinhead-guy.github.io/"><img src="docs/assets/signal-header.svg" width="100%" alt="SIGNAL — a personal field"></a>
+<a href="https://pumpkinhead-guy.github.io/PumpkinHead-Guy/"><img src="docs/assets/signal-header.svg" width="100%" alt="SIGNAL — a personal field"></a>
 <h1>SIGNAL / FIELD NOTES / EXPLORATION ENGINE</h1>
 <p><strong>A person is more interesting than a list of outputs.</strong></p>
 <p>I'm drawn to understanding how things work, how systems connect, and what becomes possible when different ways of thinking meet.</p>
-<p><a href="https://pumpkinhead-guy.github.io/"><strong>ENTER THE EXPERIENCE →</strong></a></p>
+<p><a href="https://pumpkinhead-guy.github.io/PumpkinHead-Guy/"><strong>ENTER THE EXPERIENCE →</strong></a></p>
 </div>
 
 ---
 
 <div align="center">
-<a href="https://pumpkinhead-guy.github.io/#signal"><img src="docs/assets/card-signal.svg" width="30%" alt="Explore Signal"></a>
-<a href="https://pumpkinhead-guy.github.io/#notes"><img src="docs/assets/card-notes.svg" width="30%" alt="Open Field Notes"></a>
-<a href="https://pumpkinhead-guy.github.io/#compass"><img src="docs/assets/card-compass.svg" width="30%" alt="Explore interests"></a>
+<a href="https://pumpkinhead-guy.github.io/PumpkinHead-Guy/#signal"><img src="docs/assets/card-signal.svg" width="30%" alt="Explore Signal"></a>
+<a href="https://pumpkinhead-guy.github.io/PumpkinHead-Guy/#notes"><img src="docs/assets/card-notes.svg" width="30%" alt="Open Field Notes"></a>
+<a href="https://pumpkinhead-guy.github.io/PumpkinHead-Guy/#compass"><img src="docs/assets/card-compass.svg" width="30%" alt="Explore interests"></a>
 </div>
 
 <details>
