@@ -42,7 +42,7 @@ dialog{margin:auto;max-width:420px;width:calc(100% - 40px);padding:30px;border:1
 <p id="say" aria-live="polite"></p>
 <div id="intro"><div class="intro-kicker">A personal field guide · 01—04</div><h1>Some things<br>are better <em>felt.</em></h1><p>Flight, motion, frequency and play. Four ways into a little world.</p><div class="intro-actions"><button id="go">Enter with sound ↗</button><button id="quiet">Enter quietly</button></div><div class="index">Nº 01 — Nemo</div></div>
 <nav hidden aria-label="Explore the four experiences">
-<button data-m="0" aria-pressed="false">01 / Flight</button><button data-m="1" aria-pressed="false">02 / Motion</button><button data-m="2" aria-pressed="false">03 / Frequency</button><button data-m="3" aria-pressed="false">04 / Play</button><span class="spacer"></span><button class="utility" id="read">About ↗</button>
+<button data-m="0" aria-pressed="false">01 / Flight</button><button data-m="1" aria-pressed="false">02 / Motion</button><button data-m="2" aria-pressed="false">03 / Bass</button><button data-m="3" aria-pressed="false">04 / Play</button><span class="spacer"></span><button class="utility" id="read">About ↗</button>
 </nav>
 <button id="snd" type="button" hidden aria-hidden="true">Sound off</button>
 <dialog id="dlg"><p id="txt"></p><small>Audio samples: tonejs-instruments · CC BY 3.0</small><button id="close-dialog">Close</button></dialog>
@@ -169,11 +169,11 @@ label();mode(0);$('header').style.opacity=0;travel=0;size();cam.position.copy(go
 // New V3 interface wiring: one scene engine, one visual language, no stacked game canvas.
 const progressFill=document.getElementById('progress-fill');
 const oldMode=mode;
-mode=function(i){oldMode(i);progressFill.style.height=((i+1)/4*100)+'%';document.querySelector('#hint').textContent=hints[i]||'You found the quiet part.';};
-$('#sound').onclick=()=>$('#snd').click();
+mode=function(i){oldMode(i);progressFill.style.height=(Math.min(4,i+1)/4*100)+'%';document.querySelector('#hint').textContent=hints[i]||'You found the quiet part.';};
+$('#sound').onclick=()=>{$('#snd').click();$('#sound').textContent=on?'Sound on':'Sound off'};
 const oldSound=$('#snd');oldSound.style.display='none';
-$('#go').onclick=()=>{begin(true);$('#intro').style.visibility='hidden';$('#intro').style.opacity=0;};
-$('#quiet').onclick=()=>{begin(false);$('#intro').style.visibility='hidden';$('#intro').style.opacity=0;};
+$('#go').onclick=()=>{begin(true);$('#sound').textContent='Sound on';$('#intro').style.visibility='hidden';$('#intro').style.opacity=0;};
+$('#quiet').onclick=()=>{begin(false);$('#sound').textContent='Sound off';$('#intro').style.visibility='hidden';$('#intro').style.opacity=0;};
 $('#read').onclick=()=>{$('#txt').textContent=lines.join('\n\n')+'\n\nSome things are better felt.';$('#dlg').showModal()};
 $('#close-dialog').onclick=()=>$('#dlg').close();
 // Re-label the fourth space and keep the original unbeatable XO game intact.
